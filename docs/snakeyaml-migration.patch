@@ -1,0 +1,11 @@
+--- a/src/main/java/com/example/upgradelab/RecipeService.java
++++ b/src/main/java/com/example/upgradelab/RecipeService.java
+@@ -19,7 +19,7 @@
+ public class RecipeService {
+     public Recipe recipe() throws IOException {
+         // Deprecated in 1.33; removed in 2.x. The upgrade must adapt this call.
+-        Yaml yaml = new Yaml(new Constructor(Recipe.class));
++        Yaml yaml = new Yaml(new Constructor(Recipe.class, new org.yaml.snakeyaml.LoaderOptions()));
+         try (InputStream input = new ClassPathResource("demo/recipe.yaml").getInputStream()) {
+             return Objects.requireNonNull(yaml.load(input), "Recipe is missing");
+         }
